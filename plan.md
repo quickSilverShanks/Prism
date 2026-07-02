@@ -192,3 +192,25 @@ docker run --rm --gpus all nvidia/cuda:12.0-base nvidia-smi
 # Expected: GPU table output showing driver, CUDA, and device utilization
 ```
 
+### Postgres volume mount issue
+error: `chmod: changing permissions of '/var/lib/postgresql/data': Operation not permitted`
+
+Above(or similar) error happens if I mount local folder from windows ntfs filesystem while using wsl2 to build container and run postgres service.
+Solution is to do below replacement, and this won't be required if someone uses unix native filesystem, either host or wsl itself:
+```yaml
+# currently it is as below
+postgres:
+  ...
+  volumes:
+    - ./data/postgres:/var/lib/postgresql/data
+
+# replace with below
+postgres:
+  ...
+  volumes:
+    - postgres_data:/var/lib/postgresql/data
+# and add in the bottom
+volumes:
+  postgres_data:
+```
+

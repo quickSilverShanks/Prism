@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Added for application to function properly, at initial stages of development
+##############################################################################
+# Ignore everything in data
+data/**
+
+# Keep directories traversable
+!data/**/
+
+# Keep only the placeholder files
+!data/**/do--not--delete.txt

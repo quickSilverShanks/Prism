@@ -15,7 +15,7 @@ services:
       - .env
     volumes:
       - .:/app
-      - ./data:/app/data
+      # - ./data:/app/data
     depends_on:
       - postgres
       - milvus
@@ -52,7 +52,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      # - ./data/postgres:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - prism-network
 
@@ -178,3 +179,6 @@ services:
 networks:
   prism-network:
     driver: bridge
+
+volumes:
+  postgres_data:
