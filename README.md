@@ -2,6 +2,8 @@
 
 > Agentic RAG for Project Intelligence
 
+<img width="1774" height="887" alt="prism_banner" src="https://github.com/user-attachments/assets/4e972dfe-d92f-4f78-a4a8-974cf59c1f04" />
+
 Prism is an open-source platform that helps teams understand complex machine learning and software projects through conversational AI.
 
 By ingesting project documentation, source code repositories, validation reports, architecture documents, spreadsheets, and other artifacts, Prism creates a unified knowledge layer that enables users to explore, review, and understand projects through natural language conversations.
