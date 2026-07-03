@@ -17,6 +17,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
+OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL")
 EMBEDDING_MODEL = os.getenv('OLLAMA_EMBEDDING_MODEL')
 
 MILVUS_HOST = os.getenv('MILVUS_HOST')
@@ -48,17 +49,18 @@ class Vectorizer:
         self.collection_name = project_name
         self.replace_collection = replace_collection
         self.replace_db = replace_db
-        self.embedding_model = OllamaEmbeddings(model=EMBEDDING_MODEL)
+        self.embedding_model = OllamaEmbeddings(model=EMBEDDING_MODEL, base_url=OLLAMA_BASE_URL)
         self.auto_id = True
 
 
 
     def vectorize(self, split_docs=None):
         if split_docs is None:
+            self.auto_id = False
             json_path = self.data_dir / "chunks" / f"{self.project_name}.json"
             chunks = self._create_doc(json_path)
         else:
-            self.auto_id = False
+            chunks= split_docs
         # print(f"Loaded {chunks.shape[0]} chunks for embedding.")
 
         self._connect()
@@ -160,9 +162,15 @@ class Vectorizer:
         page_contents = [c.page_content for c in chunks]
         content_embeddings = self.embedding_model.embed_documents(page_contents)
 
-        collection.insert([
-            sources, headers1, headers2, headers3, headers4, headers5, page_contents, content_embeddings
-            ])
+        if self.auto_id:
+            collection.insert([
+                sources, headers1, headers2, headers3, headers4, headers5, page_contents, content_embeddings
+                ])
+        else:
+            chunk_ids = [c.chunk_id for c in chunks]
+            collection.insert([
+                chunk_ids, sources, headers1, headers2, headers3, headers4, headers5, page_contents, content_embeddings
+                ])
         
         collection.flush()
         # print(f"Total entities inserted in the collection {self.collection_name}: {collection.num_entities}")

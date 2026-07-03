@@ -203,17 +203,21 @@ cd Prism
 
 ```bash
 docker compose up --build
+# download all ollama models you intend to use and check in the list
+docker compose exec ollama ollama pull qwen3-embedding:0.6b
+docker compose exec ollama ollama list
 ```
 
 ### Access Applications
 
 ```text
+Dozzle          : http://localhost:8080/
 Streamlit UI    : http://localhost:8501
 FastAPI Docs    : http://localhost:8000/docs
+Attu            : http://localhost:3000
+CloudBeaver     : http://localhost:8978
 Milvus          : localhost:19530
 PostgreSQL      : localhost:5432
-CloudBeaver     : http://localhost:8978
-Attu            : http://localhost:3000
 Ollama          : localhost:11434
 ```
 

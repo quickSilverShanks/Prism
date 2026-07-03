@@ -24,7 +24,7 @@ class PDFParser:
         self.input_path = Path(input_path)
         self.project_name = filename
         self.pdf_path = self.input_path / f"{self.project_name}.pdf"
-        self.output_root = Path(output_root) / self.project_name
+        self.output_root = Path(output_root)
 
         self.markdown_dir = self.output_root / "markdown"
         self.tables_dir = self.output_root / "tables"
@@ -178,13 +178,13 @@ class PDFParser:
         with open(self.markdown_dir / f"{self.project_name}.md", "w", encoding="utf-8",) as f:
             f.write(markdown)
 
-        with open(self.tables_dir / "tables.json", "w", encoding="utf-8",) as f:
+        with open(self.tables_dir / f"{self.project_name}.json", "w", encoding="utf-8",) as f:
             json.dump(tables, f, indent=2, ensure_ascii=False)
 
-        with open(self.figures_dir / "figures.json", "w", encoding="utf-8",) as f:
+        with open(self.figures_dir / f"{self.project_name}.json", "w", encoding="utf-8",) as f:
             json.dump(figures, f, indent=2, ensure_ascii=False)
 
-        with open(self.metadata_dir / "metadata.json", "w", encoding="utf-8",) as f:
+        with open(self.metadata_dir / f"{self.project_name}.json", "w", encoding="utf-8",) as f:
             json.dump(metadata, f, indent=2)
 
         # print(f"Project saved to {self.output_root}")

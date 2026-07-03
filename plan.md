@@ -25,10 +25,10 @@ Updates to be done later:
 
 ### Milestones
 
-* [ ] Initial Docker setup with persistent local mounts
-* [ ] PDF ingestion pipeline (Milvus indexing)
+* [x] Initial Docker setup with persistent local mounts
+* [x] PDF ingestion pipeline (Milvus indexing)
 * [ ] PDF ingestion pipeline (PostgreSQL metadata)
-* [ ] FastAPI endpoint for document chunking
+* [x] FastAPI endpoints for document chunking/indexing/retrieval
 * [ ] Streamlit page for document upload & ingestion
 * [ ] Streamlit page to browse ingested documents
 * [ ] Basic EDA dashboard for ingested data
@@ -66,7 +66,7 @@ When user uploads the document:
 - embeddings/generate_embeddings.py
 - vectorstore/milvus_client.py (will have the milvus specific helper codes)
 
-sample usage for later
+Sample usage for later
 
 ```python
 # ingestion/document_loader/pdf2md.py
@@ -118,6 +118,96 @@ WHERE metadata ->> 'page' = '15';
 docker exec -it prism-postgres \
 psql -U prism -d postgres -f /path/to/init.sql
 ```
+
+---
+---
+
+### How to use FastAPI docs @`http://localhost:8000/docs`
+
+Open the page and it will show available APIs that can be used in below order after either uploading a pdf through streamlit ui or manually putting the pdf in folder `data/uploads`. For below example, lets say the file we upload is `Arxiv_Attention_is_all_you_need.pdf`
+
+**01> Ingestion (POST)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the ingested figures/amrkdown/tables/metadata can be found in data/processed sub-directories.
+```json
+{
+  "status": "success",
+  "message": "PDF parsed successfully.",
+  "paragraphs_imported ": 36471
+}
+```
+
+**02> Chunking (POST)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the chunked data can be found in data/processed/chunks.
+```json
+{
+  "status": "success",
+  "chunks_created": 112
+}
+```
+
+**03> Vector Store (POST)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `export` to `false`(if you have already run chunking api with export set as true) and leave default values for others. Execute. If its working fine, it will have output similar to below. The Attu UI @ localhost:3000 can be accessed to view the new indexed collection created with the name `Arxiv_Attention_is_all_you_need`.
+```json
+{
+  "status": "success",
+  "message": "Documents indexed in Milvus."
+}
+```
+
+**04> Retrieval (GET)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `query` to `Do we use softmax in attention architecture?`, set `top_k` to 2 and leave default values for others. Execute. If its working fine, it will have output similar to below.
+```json
+{
+  "status": "success",
+  "retrieved_docs": [
+    [
+      {
+        "chunk_id": 467421221080008200,
+        "distance": 0.5743760466575623,
+        "entity": {
+          "header_2": "3.2 Attention",
+          "header_3": "3.2.1 Scaled Dot-Product Attention",
+          "header_4": "",
+          "header_5": "",
+          "content": "We call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension d k , and values of dimension d v . We compute the dot products of the query with all keys, divide each by √ d k , and apply a softmax function to obtain the weights on the values.",
+          "source": "Arxiv_Attention_is_all_you_need",
+          "header_1": "3 Model Architecture",
+          "chunk_id": 467421221080008200
+        }
+      },
+      {
+        "chunk_id": 467421221080008260,
+        "distance": 0.6365917921066284,
+        "entity": {
+          "header_2": "",
+          "header_3": "",
+          "header_4": "",
+          "header_5": "",
+          "content": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention.",
+          "source": "Arxiv_Attention_is_all_you_need",
+          "header_1": "7 Conclusion",
+          "chunk_id": 467421221080008260
+        }
+      }
+    ]
+  ]
+}
+```
+
+---
+---
+
+### Live development environment
+
+The Dockerfile has a line `COPY . .` which copies local project codes to docker image and this alone would not enable us to do live modifications without rebuilding the images/containers. But due to docker compose later mounting the local folder we can actually do this live. But we can't remove copy command from dockerfile because its required for application to work later when we don't have our own system to mount the project folder(maybe git pull cna be coupled in the final release to make this simpler). `Just a sidenote for future considerations`.
+
+Streamlit, too, will be able to automatically detect code changes. But the FastAPI server won't be able to reload code changes unless we enable it. Adding `reload` in docker compose allows us to do this.
+```yaml
+command: >
+  uvicorn backend.main:app
+  --host 0.0.0.0
+  --port 8000
+  --reload
+```
+
+---
+---
 
 ### Docker Compose GPU Issue
 
@@ -192,6 +282,9 @@ docker run --rm --gpus all nvidia/cuda:12.0-base nvidia-smi
 # Expected: GPU table output showing driver, CUDA, and device utilization
 ```
 
+---
+---
+
 ### Postgres volume mount issue
 error: `chmod: changing permissions of '/var/lib/postgresql/data': Operation not permitted`
 
@@ -214,3 +307,5 @@ volumes:
   postgres_data:
 ```
 
+---
+---
