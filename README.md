@@ -55,35 +55,13 @@ Prism addresses this challenge by creating a conversational interface that enabl
 
 ---
 
-## Planned Architecture
+## Initial Planned Architecture
 
-```text
-                    ┌─────────────────────┐
-                    │     Streamlit UI    │
-                    └──────────┬──────────┘
-                               │
-                               ▼
-                    ┌─────────────────────┐
-                    │    FastAPI Backend  │
-                    └──────────┬──────────┘
-                               │
-             ┌─────────────────┼─────────────────┐
-             │                 │                 │
-             ▼                 ▼                 ▼
+### System Architecture
+<img width="1536" height="1024" alt="prism-architecture" src="https://github.com/user-attachments/assets/e479647b-9218-4afd-9436-1ab8e82f61c3" />
 
-      ┌───────────┐     ┌─────────────┐    ┌───────────┐
-      │ PostgreSQL│     │   Milvus    │    │  Ollama   │
-      │ Metadata  │     │ Vector Store│    │  Models   │
-      └───────────┘     └─────────────┘    └───────────┘
-
-             ▲                ▲
-             │                │
-             ▼                ▼
-
-      ┌────────────────────────────────┐
-      │  Ingestion & Processing Layer  │
-      └────────────────────────────────┘
-```
+### Agentic Workflow
+<img width="1536" height="1024" alt="prism-agentflow-workflow" src="https://github.com/user-attachments/assets/f52f2b4a-aa1d-4a61-8d5a-515db1b5146a" />
 
 ---
 
