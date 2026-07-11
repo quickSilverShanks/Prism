@@ -21,7 +21,18 @@ Updates to be done later:
 - Also, all the classes/methods need refinement as in the parameters that should be there for init and the ones that should be moved to methods.
 - The initialization parameter `self.auto_id` will be removed from vectorize_milvusdb.py later when chunk ids will be obtained from postgres db directly.
 - Add dozzle in the container to view logs for now, later replace it with logstash + something appropriate to capture agentic logs separately.
-- The vectoprize router of fastapi does chunking before indexing in milvus. After chunks are available in postgres, this won't be required.
+- The vectorize router of fastapi does chunking before indexing in milvus. After chunks are available in postgres, this won't be required.
+
+Streamlit UI Updates for later:
+
+Improve the visual appearance a bit by introducing a reusable sidebar component. It would include:
+- Prism logo
+- Application version
+- Backend health indicator (🟢/🔴)
+- Connected services status
+- GitHub repository link
+- Documentation link
+
 
 ### Milestones
 
