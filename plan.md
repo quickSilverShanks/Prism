@@ -23,7 +23,7 @@ Updates to be done later:
 - Add dozzle in the container to view logs for now, later replace it with logstash + something appropriate to capture agentic logs separately.
 - The vectorize router of fastapi does chunking before indexing in milvus. After chunks are available in postgres, this won't be required.
 
-Streamlit UI Updates for later:
+Streamlit UI Updates planned for later:
 
 Improve the visual appearance a bit by introducing a reusable sidebar component. It would include:
 - Prism logo
@@ -33,6 +33,15 @@ Improve the visual appearance a bit by introducing a reusable sidebar component.
 - GitHub repository link
 - Documentation link
 
+Add stopword removal in `stats_utils.py` and word cloud plots later. For stopwords, below can be used.
+```python
+from wordcloud import STOPWORDS, WordCloud
+PRISM_STOPWORDS = STOPWORDS.union(
+  {"figure", "table", "tables", "figures", "section", "sections", "page", "pages", "chapter", "chapters", "appendix", "document", "paper", "file", "files"}
+)
+wordcloud = WordCloud(stopwords=PRISM_STOPWORDS).generate(text)
+```
+Its also possible to vastly optimize code `stats_utils.py` and get most of the headings level stats by just importing and summarizing the chunks json.
 
 ### Milestones
 

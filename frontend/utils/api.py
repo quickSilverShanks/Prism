@@ -1,7 +1,8 @@
 from pathlib import Path
-
 import requests
 
+from utils.models import FileInfo
+from utils.file_utils import PROCESSED_DIR
 
 BASE_URL = "http://backend:8000"
 
@@ -35,19 +36,14 @@ class PrismAPI:
     # Ingestion
     # --------------------------------------------------
 
-    def ingest(
-        self,
-        filename: str,
-        input_path: Path,
-        output_root: Path,
-    ):
+    def ingest(self, pdf: FileInfo):
 
         return requests.post(
             f"{self.base_url}/ingestion/pdf2md",
             params={
-                "filename": filename,
-                "input_path": str(input_path),
-                "output_root": str(output_root),
+                "filename": pdf.name,
+                "input_path": pdf.path.parent,
+                "output_root": PROCESSED_DIR,
             },
         )
 
@@ -56,17 +52,13 @@ class PrismAPI:
     # Chunking
     # --------------------------------------------------
 
-    def chunk(
-        self,
-        project_name: str,
-        data_dir: Path,
-    ):
+    def chunk(self, markdown: FileInfo):
 
         return requests.post(
             f"{self.base_url}/chunking/chunk",
             params={
-                "project_name": project_name,
-                "data_dir": str(data_dir),
+                "project_name": markdown.name,
+                "data_dir": PROCESSED_DIR,
             },
         )
 
@@ -77,8 +69,7 @@ class PrismAPI:
 
     def vectorize(
         self,
-        project_name: str,
-        data_dir: Path,
+        chunks: FileInfo,
         db_name: str,
         collection_name: str,
         replace_collection: bool = False,
@@ -87,8 +78,8 @@ class PrismAPI:
         return requests.post(
             f"{self.base_url}/vectorize/vectorize",
             params={
-                "project_name": project_name,
-                "data_dir": str(data_dir),
+                "project_name": chunks.name,
+                "data_dir": PROCESSED_DIR,
                 "db_name": db_name,
                 "collection_name": collection_name,
                 "replace_collection": replace_collection,

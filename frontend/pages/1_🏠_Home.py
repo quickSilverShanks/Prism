@@ -2,7 +2,7 @@ import streamlit as st
 
 
 st.title("🔷 Prism")
-
+st.image("./static/prism_header.png")
 st.subheader("Agentic RAG for Project Intelligence")
 
 

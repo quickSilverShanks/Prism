@@ -11,4 +11,5 @@ st.set_page_config(
 
 st.title("Prism")
 st.caption("Agentic RAG for Project Intelligence")
+st.image("./static/prism_banner.png")
 st.info("Select a page from the sidebar to begin.")
