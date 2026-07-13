@@ -1,23 +1,13 @@
 import streamlit as st
 
+from components.upload_tab import render_upload_tab
+from components.explorer_tab import render_explorer_tab
+from components.analytics_tab import render_analytics_tab
+
+
 st.title("📄 Document Intelligence")
 
 tab1, tab2, tab3 = st.tabs(["Upload & Process", "Document Explorer", "Analytics"])
-
-
-
-def render_upload_tab():
-    pass
-
-
-
-def render_explorer_tab():
-    pass
-
-
-
-def render_analytics_tab():
-    pass
 
 
 

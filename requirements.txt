@@ -20,5 +20,6 @@ python-dotenv
 pandas
 numpy
 tqdm
+wordcloud
 
 rank-bm25

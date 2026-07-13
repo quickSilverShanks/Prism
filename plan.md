@@ -43,6 +43,8 @@ wordcloud = WordCloud(stopwords=PRISM_STOPWORDS).generate(text)
 ```
 Its also possible to vastly optimize code `stats_utils.py` and get most of the headings level stats by just importing and summarizing the chunks json.
 
+The 2nd tab, data exploration, in document intelligence page has constants to declare how much of ingested project will be shown as a preview/sample. Later, this should be moved to projects_utils so that entire project data is never read to begin with.
+
 ### Milestones
 
 * [x] Initial Docker setup with persistent local mounts
