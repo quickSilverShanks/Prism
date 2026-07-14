@@ -28,6 +28,14 @@ def render_explorer_tab():
     project = load_project(selected_project)
 
 
+    # Metadata
+    # --------------------------------------------------------------
+    with st.expander("Metadata", expanded=False):
+        if project.metadata:
+            st.json(project.metadata)
+        else:
+            st.info("Metadata not available.")
+
     # Markdown
     # --------------------------------------------------------------
     with st.expander("Markdown", expanded=False):
@@ -46,14 +54,6 @@ def render_explorer_tab():
         else:
             st.caption(f"Showing first {CHUNK_PREVIEW_ROWS} of {len(project.chunks)} chunks:\n")
             st.dataframe(project.chunks.head(CHUNK_PREVIEW_ROWS), use_container_width=True, hide_index=True)
-
-    # Metadata
-    # --------------------------------------------------------------
-    with st.expander("Metadata", expanded=False):
-        if project.metadata:
-            st.json(project.metadata)
-        else:
-            st.info("Metadata not available.")
 
     # Tables
     # --------------------------------------------------------------
@@ -76,6 +76,5 @@ def render_explorer_tab():
             for title, figure in figure_items[:FIGURE_PREVIEW_COUNT]:
                 with st.expander(title):
                     st.write(figure)
-            st.json(project.figures)
         else:
             st.info("No figures extracted.")

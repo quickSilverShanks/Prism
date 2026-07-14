@@ -22,6 +22,8 @@ Updates to be done later:
 - The initialization parameter `self.auto_id` will be removed from vectorize_milvusdb.py later when chunk ids will be obtained from postgres db directly.
 - Add dozzle in the container to view logs for now, later replace it with logstash + something appropriate to capture agentic logs separately.
 - The vectorize router of fastapi does chunking before indexing in milvus. After chunks are available in postgres, this won't be required.
+- If there are more than 5 levels of headings, all headings post heading 4 should be appended separated with '|' to create the new heading_5.
+- Add a script to factory reset the entire knowledge base and aplication data.
 
 Streamlit UI Updates planned for later:
 
@@ -51,14 +53,15 @@ The 2nd tab, data exploration, in document intelligence page has constants to de
 * [x] PDF ingestion pipeline (Milvus indexing)
 * [ ] PDF ingestion pipeline (PostgreSQL metadata)
 * [x] FastAPI endpoints for document chunking/indexing/retrieval
-* [ ] Streamlit page for document upload & ingestion
-* [ ] Streamlit page to browse ingested documents
-* [ ] Basic EDA dashboard for ingested data
+* [x] Streamlit page for document upload & ingestion
+* [x] Streamlit page to browse ingested documents
+* [x] Basic EDA dashboard for ingested data
 * [ ] Streamlit page with general chat interface
 * [ ] Add postgres db with interaction logs
 * [ ] Hybrid search (Dense + Sparse retrieval) with reranking
 * [ ] Langchain based conversational RAG over PDFs
 * [ ] LangGraph based agentic rag workflow
+* [ ] Add logging for all user activity
 * [ ] Add required test scripts
 * [ ] Release v1.0 (MVP)
 

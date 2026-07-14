@@ -78,15 +78,15 @@ def render_upload_tab():
         with col1:
             db_name = st.text_input("Database", value="prism")
         with col2:
-            collection_name = st.text_input("Collection", value="document_chunks")
-        replace_collection = st.checkbox("Replace Existing Collection", value=False)
+            replace_collection = st.checkbox("Replace Existing Collection", value=False)
+            export = st.checkbox("Export Embeddings", value=False)
         if st.button("Vectorize", use_container_width=True):
             with st.spinner("Generating embeddings..."):
                 response = api.vectorize(
                     selected_chunks,
                     db_name=db_name,
-                    collection_name=collection_name,
                     replace_collection=replace_collection,
+                    export=export
                 )
             if response.ok:
                 st.success("Vectorization completed.")

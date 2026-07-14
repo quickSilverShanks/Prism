@@ -55,7 +55,7 @@ class PrismAPI:
     def chunk(self, markdown: FileInfo):
 
         return requests.post(
-            f"{self.base_url}/chunking/chunk",
+            f"{self.base_url}/chunking/document",
             params={
                 "project_name": markdown.name,
                 "data_dir": PROCESSED_DIR,
@@ -71,17 +71,17 @@ class PrismAPI:
         self,
         chunks: FileInfo,
         db_name: str,
-        collection_name: str,
         replace_collection: bool = False,
+        export: bool = False
     ):
 
         return requests.post(
-            f"{self.base_url}/vectorize/vectorize",
+            f"{self.base_url}/vectorstore/vectorize",
             params={
                 "project_name": chunks.name,
                 "data_dir": PROCESSED_DIR,
                 "db_name": db_name,
-                "collection_name": collection_name,
+                "export": export,
                 "replace_collection": replace_collection,
             },
         )

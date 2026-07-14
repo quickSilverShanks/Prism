@@ -2,7 +2,7 @@ import streamlit as st
 
 
 st.title("🔷 Prism")
-st.image("./static/prism_header.png")
+# st.image("../static/prism_header.png")
 st.subheader("Agentic RAG for Project Intelligence")
 
 
@@ -29,15 +29,10 @@ with c1:
     st.markdown(
         """
 - 📄 Document Intelligence
-
 - 💻 Code Intelligence
-
 - 🧠 Agentic RAG
-
 - 🔍 Hybrid Retrieval
-
 - 🗂 Metadata-aware Search
-
 - 📚 Local Knowledge Bases
 """
     )
@@ -47,15 +42,10 @@ with c2:
     st.markdown(
         """
 - 🤖 Ollama-powered LLMs
-
 - 🧩 Milvus Vector Store
-
 - 🐘 PostgreSQL Metadata
-
 - ⚡ FastAPI Backend
-
 - 🎨 Streamlit Interface
-
 - 🔒 Local-first Architecture
 """
     )
@@ -70,15 +60,10 @@ st.header("Getting Started")
 st.markdown(
     """
 1. Open **Document Intelligence**.
-
 2. Upload a PDF document.
-
 3. Parse, chunk and vectorize it.
-
 4. Open **RAG Chat**.
-
 5. Select the processed project.
-
 6. Start asking questions.
 """
 )

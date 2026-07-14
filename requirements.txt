@@ -20,6 +20,8 @@ python-dotenv
 pandas
 numpy
 tqdm
-wordcloud
+matplotlib
 
+wordcloud
 rank-bm25
+openai

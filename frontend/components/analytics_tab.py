@@ -20,7 +20,7 @@ PRISM_STOPWORDS = STOPWORDS.union(
 
 
 @st.fragment
-def render_document_analytics():
+def render_analytics_tab():
 
     st.subheader("Analytics")
     projects = list_projects()
