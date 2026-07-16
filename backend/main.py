@@ -6,6 +6,7 @@ from backend.api.routes import (
     chunking,
     vectorize,
     retrieval,
+    chat
 )
 
 app = FastAPI(
@@ -26,3 +27,4 @@ app.include_router(ingestion.router)
 app.include_router(chunking.router)
 app.include_router(vectorize.router)
 app.include_router(retrieval.router)
+app.include_router(chat.router)

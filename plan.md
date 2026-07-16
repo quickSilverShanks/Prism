@@ -57,6 +57,7 @@ The 2nd tab, data exploration, in document intelligence page has constants to de
 * [x] Streamlit page to browse ingested documents
 * [x] Basic EDA dashboard for ingested data
 * [ ] Streamlit page with general chat interface
+* [ ] Streamlit page with basic rag chat interface
 * [ ] Add postgres db with interaction logs
 * [ ] Hybrid search (Dense + Sparse retrieval) with reranking
 * [ ] Langchain based conversational RAG over PDFs
@@ -212,6 +213,29 @@ Open the page and it will show available APIs that can be used in below order af
       }
     ]
   ]
+}
+```
+
+**03> Chat (POST)**: Set `request Body` to below json and hit execute. The output response response should be available to see in a while.
+```json
+{
+  "model": "qwen3:1.7b",
+  "system_prompt": "You are a helpful assistant.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Describe Agentic RAG in less than three sentences."
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 0.95,
+  "max_tokens": 1000
+}
+```
+Generated sample response:
+```json
+{
+  "response": "Agentic RAG integrates Retrieval-Augmented Generation with agent-based systems to enhance generative models by dynamically retrieving and integrating knowledge from diverse sources. It enables agents to adaptively retrieve and synthesize information, making it suitable for complex, evolving tasks requiring real-time knowledge updates."
 }
 ```
 
