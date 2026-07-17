@@ -47,6 +47,8 @@ Its also possible to vastly optimize code `stats_utils.py` and get most of the h
 
 The 2nd tab, data exploration, in document intelligence page has constants to declare how much of ingested project will be shown as a preview/sample. Later, this should be moved to projects_utils so that entire project data is never read to begin with.
 
+The 3rd tab, llm chat, appends the entire chat and does not try to save chat memory anywhere. The memory element must be aadded later, and the page should not try to keep and print entire chat content all the time. Proper memory management is required here.
+
 ### Milestones
 
 * [x] Initial Docker setup with persistent local mounts
@@ -59,6 +61,7 @@ The 2nd tab, data exploration, in document intelligence page has constants to de
 * [ ] Streamlit page with general chat interface
 * [ ] Streamlit page with basic rag chat interface
 * [ ] Add postgres db with interaction logs
+* [ ] Add appropriate memory architectures
 * [ ] Hybrid search (Dense + Sparse retrieval) with reranking
 * [ ] Langchain based conversational RAG over PDFs
 * [ ] LangGraph based agentic rag workflow

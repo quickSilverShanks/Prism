@@ -85,6 +85,36 @@ class PrismAPI:
                 "top_k": top_k,
             },
         )
+    
+    # Chat
+    # --------------------------------------------------
+    def chat(
+        self,
+        *,
+        model: str,
+        system_prompt: str,
+        messages: list[dict],
+        temperature: float,
+        top_p: float,
+        max_tokens: int,
+    ):
+        payload = {
+            "model": model,
+            "system_prompt": system_prompt,
+            "messages": messages,
+            "temperature": temperature,
+            "top_p": top_p,
+            "max_tokens": max_tokens,
+        }
+
+        response = requests.post(
+            f"{self.base_url}/chat",
+            json=payload,
+        )
+
+        response.raise_for_status()
+
+        return response.json()
 
 
 api = PrismAPI()

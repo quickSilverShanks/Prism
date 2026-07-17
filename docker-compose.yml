@@ -37,6 +37,8 @@ services:
       --server.port=8501
     ports:
       - "8501:8501"
+    environment:
+      PYTHONPATH: /app
     env_file:
       - .env
     volumes:
