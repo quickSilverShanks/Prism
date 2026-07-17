@@ -1,7 +1,8 @@
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 
-from backend.core.config import settings
+from shared.config import Settings
+settings = Settings()
 
 ROLE_MAP = {
     "system": SystemMessage,

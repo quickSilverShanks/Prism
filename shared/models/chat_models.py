@@ -1,8 +1,8 @@
 from typing import Literal
 from pydantic import BaseModel
 
-from backend.core.config import settings
-
+from shared.config import Settings
+settings = Settings()
 
 class ChatMessage(BaseModel):
     role: Literal["system", "user", "assistant"]

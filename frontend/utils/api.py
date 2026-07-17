@@ -10,34 +10,23 @@ BASE_URL = "http://backend:8000"
 class PrismAPI:
 
     def __init__(self):
-
         self.base_url = BASE_URL.rstrip("/")
 
-
-    # --------------------------------------------------
     # Health
     # --------------------------------------------------
-
     def health(self):
-
         return requests.get(
             f"{self.base_url}/health/status"
         )
 
-
     def services(self):
-
         return requests.get(
             f"{self.base_url}/health/services"
         )
 
-
-    # --------------------------------------------------
     # Ingestion
     # --------------------------------------------------
-
     def ingest(self, pdf: FileInfo):
-
         return requests.post(
             f"{self.base_url}/ingestion/pdf2md",
             params={
@@ -47,13 +36,9 @@ class PrismAPI:
             },
         )
 
-
-    # --------------------------------------------------
     # Chunking
     # --------------------------------------------------
-
     def chunk(self, markdown: FileInfo):
-
         return requests.post(
             f"{self.base_url}/chunking/document",
             params={
@@ -61,12 +46,9 @@ class PrismAPI:
                 "data_dir": PROCESSED_DIR,
             },
         )
-
-
-    # --------------------------------------------------
+    
     # Vectorization
     # --------------------------------------------------
-
     def vectorize(
         self,
         chunks: FileInfo,
@@ -74,7 +56,6 @@ class PrismAPI:
         replace_collection: bool = False,
         export: bool = False
     ):
-
         return requests.post(
             f"{self.base_url}/vectorstore/vectorize",
             params={
@@ -86,11 +67,8 @@ class PrismAPI:
             },
         )
 
-
-    # --------------------------------------------------
     # Search
     # --------------------------------------------------
-
     def search(
         self,
         query: str,
@@ -98,7 +76,6 @@ class PrismAPI:
         collection_name: str,
         top_k: int = 5,
     ):
-
         return requests.post(
             f"{self.base_url}/search",
             params={

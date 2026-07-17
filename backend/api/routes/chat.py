@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from backend.llm.chat_service import ChatService
-from backend.models.chat_models import ChatRequest, ChatResponse
+from shared.models.chat_models import ChatRequest, ChatResponse
 
 router = APIRouter(
     prefix="/chat",

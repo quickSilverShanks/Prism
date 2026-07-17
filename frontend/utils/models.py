@@ -26,3 +26,12 @@ class ProjectData:
     metadata: dict = field(default_factory=dict)
     tables: dict = field(default_factory=dict)
     figures: dict = field(default_factory=dict)
+
+
+@dataclass
+class ChatSettings:
+    model: str
+    temperature: float
+    top_p: float
+    max_tokens: int
+    system_prompt: str
