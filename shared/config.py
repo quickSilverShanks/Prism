@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
 
+    UPLOAD_PATH: str
+    PROCESSED_PATH: str
+
     # PostgreSQL
     # ----------------------------------------------------------
     POSTGRES_DB: str
@@ -22,6 +25,7 @@ class Settings(BaseSettings):
     # ----------------------------------------------------------
     MILVUS_HOST: str
     MILVUS_PORT: int
+    MILVUS_DB: str
 
     # Ollama
     # ----------------------------------------------------------
@@ -40,15 +44,18 @@ class Settings(BaseSettings):
     MODEL_EMBEDDING: str
     MODEL_RERANKER: str
 
-    # Paths
-    # ----------------------------------------------------------
-    UPLOAD_PATH: str
-    PROCESSED_PATH: str
-
     # Chunking
     # ----------------------------------------------------------
     CHUNK_SIZE: int
     CHUNK_OVERLAP: int
+
+    # RAG
+    # ----------------------------------------------------------
+    RETRIEVAL_STRATEGY: str
+    RETRIEVAL_TOP_K: int = 5
+    RETRIEVAL_TEMPERATURE: float = 0.2
+    RETRIEVAL_TOP_P: float = 0.95
+    RETRIEVAL_MAX_TOKENS: int = 2048
 
     # Pydantic Settings
     # ----------------------------------------------------------

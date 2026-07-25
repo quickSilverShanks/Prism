@@ -1,0 +1,73 @@
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_ollama import ChatOllama
+
+from backend.llm.prompts import RAG_SYSTEM_PROMPT, RAG_USER_PROMPT
+from backend.retrieval.retrieval_service import retrieve
+
+from shared.models.chat_models import ChatMessage
+from shared.models.rag_models import RAGChatRequest, RAGChatResponse, SourceDocument
+
+
+def _to_langchain_message(message: ChatMessage):
+    if message.role == "system":
+        return SystemMessage(content=message.content)
+    elif message.role == "assistant":
+        return AIMessage(content=message.content)
+    return HumanMessage(content=message.content)
+
+
+def _build_context(documents: list[SourceDocument]) -> str:
+    context = []
+
+    for idx, doc in enumerate(documents, start=1):
+        context.append(
+            f"""Document {idx}
+            {doc.content}
+            """
+            )
+
+    return "\n-----------------------------\n".join(context)
+
+
+def invoke_rag(request: RAGChatRequest) -> RAGChatResponse:
+    latest_question = request.messages[-1].content
+    retrieved_docs = retrieve(request=request)
+    context = _build_context(retrieved_docs)
+
+    system_prompt = RAG_SYSTEM_PROMPT
+
+    user_prompt = RAG_USER_PROMPT.format(
+        context=context,
+        question=latest_question,
+    )
+
+    llm = ChatOllama(
+        model=request.generation.model,
+        temperature=request.generation.temperature,
+        top_p=request.generation.top_p,
+        num_predict=request.generation.max_tokens,
+    )
+
+    messages = [
+        SystemMessage(content=system_prompt),
+        *[_to_langchain_message(msg) for msg in request.messages[:-1]],
+    ]
+
+    messages.append(HumanMessage(content=user_prompt))
+
+    print("\n========== LLM INPUT ==========")
+    for msg in messages:
+        print(f"\n[{msg.__class__.__name__}]")
+        print(msg.content)
+    print("================================\n")
+    
+    response = llm.invoke(messages)
+
+    print("\n========== LLM RESPONSE ==========")
+    print(response.content)
+    print("================================\n")
+
+    return RAGChatResponse(
+        response=response.content,
+        sources=retrieved_docs,
+    )

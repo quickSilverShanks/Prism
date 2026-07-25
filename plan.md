@@ -47,7 +47,13 @@ Its also possible to vastly optimize code `stats_utils.py` and get most of the h
 
 The 2nd tab, data exploration, in document intelligence page has constants to declare how much of ingested project will be shown as a preview/sample. Later, this should be moved to projects_utils so that entire project data is never read to begin with.
 
-The 3rd tab, llm chat, appends the entire chat and does not try to save chat memory anywhere. The memory element must be aadded later, and the page should not try to keep and print entire chat content all the time. Proper memory management is required here.
+The 3rd tab, llm chat, appends the entire chat and does not try to save chat memory anywhere. The memory element must be added later. Proper memory management and logging/observability is required here.
+
+The 4th tab would have option to choose retrieval strategy initially. This is just for experimentation and would be removed later. It would be fixed in env file based on evaluation results and user should not be able to modify it mid conversation.
+
+The prompt file will later have all prompt structures stored like: Query Rewriting, HyDE, Summarization, Context Compression, Router, Agent Prompts etc.
+
+For now, semantic_retriever.py leverages the search method available in vectorizer class. Later its own search function needs to be implemented since this current search method is suppsoed only to serve as a validation for vectorization success.
 
 ### Milestones
 
@@ -58,7 +64,7 @@ The 3rd tab, llm chat, appends the entire chat and does not try to save chat mem
 * [x] Streamlit page for document upload & ingestion
 * [x] Streamlit page to browse ingested documents
 * [x] Basic EDA dashboard for ingested data
-* [ ] Streamlit page with general chat interface
+* [x] Streamlit page with general chat interface
 * [ ] Streamlit page with basic rag chat interface
 * [ ] Add postgres db with interaction logs
 * [ ] Add appropriate memory architectures
