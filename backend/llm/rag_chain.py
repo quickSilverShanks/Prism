@@ -1,11 +1,12 @@
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 
-from backend.llm.prompts import RAG_SYSTEM_PROMPT, RAG_USER_PROMPT
 from backend.retrieval.retrieval_service import retrieve
-
+from shared.config import Settings
 from shared.models.chat_models import ChatMessage
 from shared.models.rag_models import RAGChatRequest, RAGChatResponse, SourceDocument
+
+settings = Settings()
 
 
 def _to_langchain_message(message: ChatMessage):
@@ -34,15 +35,16 @@ def invoke_rag(request: RAGChatRequest) -> RAGChatResponse:
     retrieved_docs = retrieve(request=request)
     context = _build_context(retrieved_docs)
 
-    system_prompt = RAG_SYSTEM_PROMPT
+    system_prompt = request.generation.system_prompt
 
-    user_prompt = RAG_USER_PROMPT.format(
+    user_prompt = request.generation.user_prompt.format(
         context=context,
         question=latest_question,
     )
 
     llm = ChatOllama(
         model=request.generation.model,
+        base_url=settings.OLLAMA_BASE_URL,
         temperature=request.generation.temperature,
         top_p=request.generation.top_p,
         num_predict=request.generation.max_tokens,
@@ -55,17 +57,17 @@ def invoke_rag(request: RAGChatRequest) -> RAGChatResponse:
 
     messages.append(HumanMessage(content=user_prompt))
 
-    print("\n========== LLM INPUT ==========")
+    print("========== LLM INPUT =============")
     for msg in messages:
         print(f"\n[{msg.__class__.__name__}]")
         print(msg.content)
-    print("================================\n")
+    print("==================================")
     
     response = llm.invoke(messages)
 
-    print("\n========== LLM RESPONSE ==========")
+    print("========== LLM RESPONSE ==========")
     print(response.content)
-    print("================================\n")
+    print("==================================")
 
     return RAGChatResponse(
         response=response.content,

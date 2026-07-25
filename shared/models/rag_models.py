@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from shared.models.chat_models import ChatMessage
+from backend.llm.prompts import RAG_SYSTEM_PROMPT, RAG_USER_PROMPT
 from shared.config import Settings
 
 settings = Settings()
@@ -25,7 +26,8 @@ class RetrievalSettings(BaseModel):
 
 class GenerationSettings(BaseModel):
     model: str = settings.OLLAMA_CHAT_MODEL
-    system_prompt: str
+    system_prompt: str = RAG_SYSTEM_PROMPT
+    user_prompt: str = RAG_USER_PROMPT
     temperature: float = settings.RETRIEVAL_TEMPERATURE
     top_p: float = settings.RETRIEVAL_TOP_P
     max_tokens: int = settings.RETRIEVAL_MAX_TOKENS

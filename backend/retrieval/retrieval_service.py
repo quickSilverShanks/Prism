@@ -26,6 +26,6 @@ def retrieve(
 
     return handler(
         request=request,
-        db_name=settings.MILVUS_DB_NAME,
-        data_dir=settings.DATA_DIR
+        db_name=settings.MILVUS_DB,
+        data_dir=settings.PROCESSED_PATH
     )

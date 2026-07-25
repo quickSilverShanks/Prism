@@ -161,7 +161,7 @@ psql -U prism -d postgres -f /path/to/init.sql
 
 Open the page and it will show available APIs that can be used in below order after either uploading a pdf through streamlit ui or manually putting the pdf in folder `data/uploads`. For below example, lets say the file we upload is `Arxiv_Attention_is_all_you_need.pdf`
 
-**01> Ingestion (POST)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the ingested figures/amrkdown/tables/metadata can be found in data/processed sub-directories.
+**01> Ingestion (POST ingestion/pdf2md)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the ingested figures/amrkdown/tables/metadata can be found in data/processed sub-directories.
 ```json
 {
   "status": "success",
@@ -170,7 +170,7 @@ Open the page and it will show available APIs that can be used in below order af
 }
 ```
 
-**02> Chunking (POST)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the chunked data can be found in data/processed/chunks.
+**02> Chunking (POST chunking/document)**: Set `filename` to `Arxiv_Attention_is_all_you_need` and leave default values for others. Execute. If its working fine, it will have output similar to below and the chunked data can be found in data/processed/chunks.
 ```json
 {
   "status": "success",
@@ -178,7 +178,7 @@ Open the page and it will show available APIs that can be used in below order af
 }
 ```
 
-**03> Vector Store (POST)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `export` to `false`(if you have already run chunking api with export set as true) and leave default values for others. Execute. If its working fine, it will have output similar to below. The Attu UI @ localhost:3000 can be accessed to view the new indexed collection created with the name `Arxiv_Attention_is_all_you_need`.
+**03> Vector Store (POST vectorstore/vectorize)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `export` to `false`(if you have already run chunking api with export set as true) and leave default values for others. Execute. If its working fine, it will have output similar to below. The Attu UI @ localhost:3000 can be accessed to view the new indexed collection created with the name `Arxiv_Attention_is_all_you_need`.
 ```json
 {
   "status": "success",
@@ -186,7 +186,7 @@ Open the page and it will show available APIs that can be used in below order af
 }
 ```
 
-**04> Retrieval (GET)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `query` to `Do we use softmax in attention architecture?`, set `top_k` to 2 and leave default values for others. Execute. If its working fine, it will have output similar to below.
+**04> Retrieval (GET retrieval/search)**: Set `project_name` to `Arxiv_Attention_is_all_you_need`, set `query` to `Do we use softmax in attention architecture?`, set `top_k` to 2 and leave default values for others. Execute. If its working fine, it will have output similar to below.
 ```json
 {
   "status": "success",
@@ -225,7 +225,7 @@ Open the page and it will show available APIs that can be used in below order af
 }
 ```
 
-**03> Chat (POST)**: Set `request Body` to below json and hit execute. The output response response should be available to see in a while.
+**05> Chat (POST /chat)**: Set `request Body` to below json and hit execute. The output response response should be available to see in a while.
 ```json
 {
   "model": "qwen3:1.7b",
@@ -245,6 +245,76 @@ Generated sample response:
 ```json
 {
   "response": "Agentic RAG integrates Retrieval-Augmented Generation with agent-based systems to enhance generative models by dynamically retrieving and integrating knowledge from diverse sources. It enables agents to adaptively retrieve and synthesize information, making it suitable for complex, evolving tasks requiring real-time knowledge updates."
+}
+```
+
+**06> Chat (POST /chat/rag)**: Set `request Body` to below json and hit execute. The output response response should be available to see in a while.
+```json
+{
+  "project_name": "Arxiv_Attention_is_all_you_need",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is attention architecture in transformers?"
+    }
+  ],
+  "retrieval": {
+    "strategy": "semantic",
+    "top_k": 5,
+    "query_preprocessing": {
+      "multi_query": false,
+      "self_query": false,
+      "hyde": false
+    },
+    "post_processing": {
+      "rerank": false,
+      "compression": false
+    }
+  },
+  "generation": {
+    "model": "qwen3:1.7b",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_tokens": 2048
+  }
+}
+```
+Generated sample response:
+```json
+{
+  "response": "Attention architecture in transformers refers to the use of **multi-headed self-attention mechanisms** to enable the model to focus on relevant parts of the input sequence. This architecture replaces recurrent layers (common in traditional encoder-decoder models) with attention mechanisms, allowing the model to dynamically attend to different positions in the input sequence. Key features include:  \n1. **Multi-headed self-attention**: Multiple attention heads process different parts of the input, enabling parallelism and flexibility.  \n2. **Encoder-decoder attention**: Queries from the decoder attend to the encoder's hidden states, mimicking sequential modeling in sequence-to-sequence tasks.  \n3. **Parallelization**: Attention mechanisms allow simultaneous processing of the entire input sequence, enabling efficient training and inference.  \n\nThis approach enables the Transformer to capture global dependencies between input and output while maintaining parallelism, leading to state-of-the-art performance in tasks like translation.",
+  "sources": [
+    {
+      "source": "Arxiv_Attention_is_all_you_need",
+      "chunk_id": 467669583792215940,
+      "score": 0.43600785732269287,
+      "content": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+    },
+    {
+      "source": "Arxiv_Attention_is_all_you_need",
+      "chunk_id": 467669583792215940,
+      "score": 0.47291189432144165,
+      "content": "We are excited about the future of attention-based models and plan to apply them to other tasks. We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video. Making generation less sequential is another research goals of ours."
+    },
+    {
+      "source": "Arxiv_Attention_is_all_you_need",
+      "chunk_id": 467669583792215900,
+      "score": 0.5032509565353394,
+      "content": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely"
+    },
+    {
+      "source": "Arxiv_Attention_is_all_you_need",
+      "chunk_id": 467669583792215940,
+      "score": 0.5177544355392456,
+      "content": "The Transformer uses multi-head attention in three different ways:  \n[FOOTNOTE]: - In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]."
+    },
+    {
+      "source": "Arxiv_Attention_is_all_you_need",
+      "chunk_id": 467669583792215900,
+      "score": 0.5438987612724304,
+      "content": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output. The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs."
+    }
+  ]
 }
 ```
 

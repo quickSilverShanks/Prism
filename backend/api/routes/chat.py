@@ -2,6 +2,9 @@ from fastapi import APIRouter
 
 from backend.llm.chat_service import ChatService
 from shared.models.chat_models import ChatRequest, ChatResponse
+from shared.models.rag_models import RAGChatRequest, RAGChatResponse
+from backend.llm.rag_chain import invoke_rag
+
 
 router = APIRouter(
     prefix="/chat",
@@ -20,3 +23,17 @@ def chat(request: ChatRequest):
         )
 
     return ChatResponse(response=response)
+
+@router.post(
+    "/rag",
+    response_model=RAGChatResponse,
+    summary="RAG Chat: Retrieval and Generation",
+)
+def rag_chat(request: RAGChatRequest) -> RAGChatResponse:
+    """
+    Perform Retrieval-Augmented Generation (RAG) chat.
+    """
+
+    response = invoke_rag(request)
+    
+    return response
