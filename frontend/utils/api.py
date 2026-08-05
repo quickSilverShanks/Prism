@@ -3,6 +3,7 @@ import requests
 
 from utils.models import FileInfo
 from utils.file_utils import PROCESSED_DIR
+from shared.models.rag_models import ChatMessage, RetrievalSettings, GenerationSettings
 
 BASE_URL = "http://backend:8000"
 
@@ -110,6 +111,32 @@ class PrismAPI:
         response = requests.post(
             f"{self.base_url}/chat",
             json=payload,
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+
+    # RAG Chat
+    # --------------------------------------------------
+    def rag_chat(
+        self,
+        project_name: str,
+        messages: list[ChatMessage],
+        retrieval: RetrievalSettings,
+        generation: GenerationSettings,
+    ):
+        payload = {
+            "project_name": project_name,
+            "messages": messages,
+            "retrieval": retrieval,
+            "generation": generation,
+        }
+
+        response = requests.post(
+            f"{self.base_url}/chat/rag",
+            json=payload,
+            timeout=120,
         )
 
         response.raise_for_status()

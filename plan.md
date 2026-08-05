@@ -55,6 +55,16 @@ The prompt file will later have all prompt structures stored like: Query Rewriti
 
 For now, semantic_retriever.py leverages the search method available in vectorizer class. Later its own search function needs to be implemented since this current search method is suppsoed only to serve as a validation for vectorization success.
 
+Modify RAGChatRequest later to ensure frontend can send minimal required parameters to api endpoint and still get the response rather than redeclaring and passing all parameters. Modified model should be somehting like below:
+```python
+class RAGChatRequest(BaseModel):
+    project_name: str
+    messages: list[ChatMessage]
+    retrieval: RetrievalSettings = Field(default_factory=RetrievalSettings)
+    generation: GenerationSettings = Field(default_factory=GenerationSettings)
+```
+
+
 ### Milestones
 
 * [x] Initial Docker setup with persistent local mounts

@@ -1,10 +1,12 @@
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_ollama import ChatOllama
+import json
 
 from backend.retrieval.retrieval_service import retrieve
 from shared.config import Settings
 from shared.models.chat_models import ChatMessage
 from shared.models.rag_models import RAGChatRequest, RAGChatResponse, SourceDocument
+
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+from langchain_ollama import ChatOllama
 
 settings = Settings()
 
@@ -31,6 +33,16 @@ def _build_context(documents: list[SourceDocument]) -> str:
 
 
 def invoke_rag(request: RAGChatRequest) -> RAGChatResponse:
+
+    print("========== RAG REQUEST ==========")
+    print(
+        json.dumps(
+            request.model_dump(),
+            indent=2,
+        )
+    )
+    print("=================================")
+
     latest_question = request.messages[-1].content
     retrieved_docs = retrieve(request=request)
     context = _build_context(retrieved_docs)
